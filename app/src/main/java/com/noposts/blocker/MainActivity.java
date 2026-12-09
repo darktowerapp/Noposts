@@ -1,0 +1,7 @@
+package com.noposts.blocker;
+import android.app.Activity; import android.os.Bundle; import android.content.Intent; import android.provider.Settings; import android.widget.*; import android.view.Gravity;
+public class MainActivity extends Activity {
+ TextView status;
+ @Override public void onCreate(Bundle b){super.onCreate(b); LinearLayout l=new LinearLayout(this); l.setOrientation(1); l.setPadding(40,80,40,40); TextView title=new TextView(this); title.setText("NoPosts"); title.setTextSize(32); l.addView(title); TextView desc=new TextView(this); desc.setText("Block YouTube's Posts tab. No data leaves your phone. Accessibility access reads YouTube's interface to detect the selected tab and navigate back."); desc.setPadding(0,24,0,24); l.addView(desc); Switch s=new Switch(this); s.setText("Block Posts"); s.setChecked(getSharedPreferences("settings",0).getBoolean("enabled",true)); s.setOnCheckedChangeListener((v,c)->getSharedPreferences("settings",0).edit().putBoolean("enabled",c).apply()); l.addView(s); status=new TextView(this); l.addView(status); Button btn=new Button(this); btn.setText("Open accessibility settings"); btn.setOnClickListener(v->startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))); l.addView(btn); setContentView(l); }
+ @Override protected void onResume(){super.onResume(); String enabled=Settings.Secure.getString(getContentResolver(),Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES); status.setText(enabled!=null && enabled.contains(getPackageName()+"/")?"Accessibility service enabled":"Accessibility service not enabled");}
+}
